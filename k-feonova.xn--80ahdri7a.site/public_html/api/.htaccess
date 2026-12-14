@@ -1,0 +1,11 @@
+RewriteEngine on
+
+# Передаём заголовок Authorization в PHP (нужно для Bearer-токена).
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Все запросы, кроме существующих файлов и папок, направляем во входной файл.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule . index.php [L]
+

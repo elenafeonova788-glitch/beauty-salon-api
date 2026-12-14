@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Проверка Let's Encrypt: файлы .well-known отдаём как есть, без переноса в api/.
+RewriteCond %{REQUEST_URI} ^/\.well-known/ [NC]
+RewriteRule ^ - [L]
+
+# Не добавляем префикс api/ повторно, если запрос уже идёт на /api/...
+RewriteCond %{REQUEST_URI} !^/api($|/)
+RewriteRule ^(.*)$ api/$1 [L]
